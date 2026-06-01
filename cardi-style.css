@@ -1,0 +1,280 @@
+/* Cyber-Glam Neon Variables */
+:root {
+    --obsidian-black: #0a0a0c;   /* Ultra dark glossy background */
+    --card-slate: #131318;       /* Deep obsidian surface panel */
+    --neon-pink: #ff007f;        /* Shocking pink accent glow */
+    --neon-purple: #9d00ff;      /* Electric purple line frame */
+    --bright-white: #ffffff;
+    --dim-ghost: #78788c;        /* Secondary typography accent tone */
+}
+
+body {
+    background-color: var(--obsidian-black);
+    color: var(--bright-white);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.dashboard-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* TOP STATUS BAR */
+.glam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #22222d;
+    padding: 15px 25px;
+    background-color: var(--card-slate);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.status-pill {
+    background: rgba(255, 0, 127, 0.1);
+    color: var(--neon-pink);
+    border: 1px solid var(--neon-pink);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Status dot blinking pulse animation loop */
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--neon-pink);
+    border-radius: 50%;
+    animation: blinker 1.5s linear infinite;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+.system-title {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--neon-purple);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* GRID SIDE-BY-SIDE PLATFORM MATRIX */
+.dashboard-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+}
+
+@media (max-width: 850px) {
+    .dashboard-matrix {
+        grid-template-columns: 1fr;
+    }
+}
+
+.matrix-card {
+    background-color: var(--card-slate);
+    border: 1px solid #22222d;
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.glam-tag {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--neon-purple);
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* GLOWING TYPOGRAPHY */
+.neon-text-pink {
+    font-size: 3.8rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 0 0 25px 0;
+    letter-spacing: -2px;
+    color: var(--bright-white);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+}
+
+.purple-glow {
+    color: var(--neon-purple);
+    text-shadow: 0 0 15px rgba(157, 0, 255, 0.4);
+}
+
+.bio-paragraph {
+    color: #b5b5c3;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* BIG METRIC DASH PANELS */
+.metric-row {
+    margin-top: 35px;
+}
+
+.metric-box {
+    background: linear-gradient(135deg, #181822, #1b1124);
+    border-left: 4px solid var(--neon-pink);
+    padding: 25px;
+    border-radius: 0 12px 12px 0;
+}
+
+.metric-box .num {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--neon-pink);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+    font-family: monospace;
+}
+
+.metric-box p {
+    margin: 0;
+    color: var(--bright-white);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 0 0 8px 0;
+}
+
+.sub-instructions {
+    color: var(--dim-ghost);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+/* SOUNDBOARD LIST MATRIX STRUCTURE */
+.soundboard-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.soundboard-item {
+    background-color: #1a1a22;
+    border: 1px solid #29293a;
+    padding: 20px 25px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.track-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.track-num {
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: var(--neon-pink);
+    font-weight: bold;
+}
+
+.track-details h4 {
+    margin: 0 0 4px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.track-details p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--dim-ghost);
+}
+
+/* CSS PURE EQUALIZER BARS GRAPHIC STRUCT */
+.equalizer-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 20px;
+    height: 24px;
+}
+
+.eq-bar {
+    width: 4px;
+    height: 4px;
+    background-color: var(--dim-ghost);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* HOVER TRIGGERS SOUNDBOARD TRANSFORMATION DYNAMICS */
+.soundboard-item:hover {
+    transform: scale(1.02);
+    background-color: #201429;
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.15);
+}
+
+.soundboard-item:hover .track-details h4 {
+    color: var(--neon-pink);
+}
+
+/* Animate individual audio graphical bars using keyframe cycles on hover */
+.soundboard-item:hover .eq-bar {
+    background-color: var(--neon-pink);
+    animation: bounceBar 0.6s ease infinite alternate;
+}
+
+.soundboard-item:hover .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+.soundboard-item:hover .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounceBar {
+    0% { height: 4px; }
+    100% { height: 24px; }
+}
+
+/* GLAM FOOTER STRIP BADGES */
+.mini-metrics {
+    display: flex;
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.mini-pill {
+    background-color: #171721;
+    border: 1px solid #29293a;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    font-weight: bold;
+    color: #d1d1e0;
+}
+
+.dashboard-footer {
+    text-align: center;
+    margin-top: 50px;
+    border-top: 1px solid #22222d;
+    padding-top: 25px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #444455;
+    letter-spacing: 1.5px;
+}
